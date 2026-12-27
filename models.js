@@ -50,6 +50,7 @@ function half(p,t=PI){
 function trace(d,h,l){
  let [a,b,c]=half(d+h-l*l/4),[e,f,g]=half(d-h-l*l/4);return 2*a*e+b*g+c*f
 }
+let switchFrame={sample:1,side:1};
 let mapKey='',mapSVG='';
 function stability(d,h,l,t){
  if(mapKey!==l){
@@ -67,7 +68,8 @@ function stability(d,h,l,t){
  let [a,b,c]=half(p,i*PI/20);arr.push((a*u+b*v)*exp(-l*PI*(j+i/20)/2));
  if(i===20)[u,v]=[a*u+b*v,c*u+a*v]
  }}
- let scale=43/Math.max(...arr.map(abs)),n=Math.floor(t*75%arr.length);
+ let scale=43/Math.max(...arr.map(abs)),n=Math.floor(t*40%800);
+ switchFrame={sample:arr[n]*scale/43,side:Math.floor(n/20)%2?-1:1};
  s+=line(45,209,465,209,muted,1)+label(24,202,'u')+label(255,276,T('20 periods · scaled to peak','20 מחזורים · מנורמל לשיא'),ink,13);
  s+=path(arr.map((z,i)=>(i?'L':'M')+fmt(45+420*i/(arr.length-1))+' '+fmt(209-z*scale)).join(''),blue,1.6)+dot(45+420*n/(arr.length-1),209-arr[n]*scale,4,orange);
  return s

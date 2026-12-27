@@ -2,7 +2,7 @@
 
 [Open the English and Hebrew lessons](https://y33ttech.github.io/vibration-atlas/) · [פתיחת האתר](https://y33ttech.github.io/vibration-atlas/)
 
-An independent study companion for Dynamics and Mechanics of Vibrations (00340051). Ten systems, interactive models, worked derivations, recall cards and a single-question practice quiz. The original course sheets are separate. This is a teaching resource and has no official answer key.
+An independent study companion for Dynamics and Mechanics of Vibrations (00340051). Ten systems and 78 numbered tasks with interactive models, worked derivations, recall cards and several forms of quiz practice. The original course sheets are separate. This is a teaching resource and has no official answer key.
 
 ## What the student should be able to do
 
@@ -29,7 +29,7 @@ The 1, 3 and 7 day return intervals and optional 15-minute timer are design choi
 
 ### Suggested written rubric
 
-Award one point each for a labeled drawing, admissible coordinates and assumptions, governing equation with justified signs, numerical calculation with units, and a physical check or limiting case. The browser checks only the numerical result. A learner who recalls the answer but cannot justify the model should revisit it with changed data.
+Award one point each for a labeled drawing, admissible coordinates and assumptions, governing equation with justified signs, numerical calculation with units, and a physical check or limiting case. The browser scores numerical results and judgments about method claims. Written work is self-assessed. A learner who recalls the answer but cannot justify the model should revisit it with changed data.
 
 ## שיטת הלימוד
 
@@ -37,14 +37,26 @@ Award one point each for a labeled drawing, admissible coordinates and assumptio
 
 כדאי להשוות בין הגלגלת לבסיס הנע. בשני המקרים ההתארכות תלויה בהפרש ההעתקים. אחר כך משווים בין העגלה לפלטפורמה ובודקים מתי חיישן אינו רואה אופן. כרטיסי השליפה חוזרים לאחר יום, שלושה ימים ושבוע. כרטיס שלא זכרתם יחזור באותו סבב. אלה מרווחי תרגול מוצעים.
 
-בבוחן פותרים על דף בלי חומר עזר. נותנים נקודה על כל אחד מחמשת המרכיבים הבאים — שרטוט מסומן, קואורדינטות והנחות, משוואה מנומקת, חישוב עם יחידות ובדיקה פיזיקלית. האתר בודק רק את המספר. בדקו את הדרך מול הפתרון ונסו שוב ביום אחר.
+בבוחן פותרים על דף בלי חומר עזר. נותנים נקודה על כל אחד מחמשת המרכיבים הבאים — שרטוט מסומן, קואורדינטות והנחות, משוואה מנומקת, חישוב עם יחידות ובדיקה פיזיקלית. האתר בודק מספרים והערכות של טענות. את הפיתוח בודקים עצמאית. בדקו את הדרך מול הפתרון ונסו שוב ביום אחר.
+
+## Task workflow
+
+The numbered prompts preserve the homework order, with concise bilingual wording. The given data describe each system. The sliders are experiments and may use other parameter values. The prediction unlocks the parameter controls. The play button also works as a preview.
+
+Open a numbered part and try it on paper. After an attempt you can request three hints or reveal the worked lines. Check units, a limiting case and signs before scheduling the next attempt. The progress total counts a self-reported unaided solution to a changed case at least 24 hours later. Reading a solution does not count as mastery. Earlier page-review flags are left intact in browser storage and excluded from this count.
+
+The study plan links the 11 sessions and 11 skills. The quiz can draw a complete problem, a numerical variant, a single written task, a changed case, or one task from each of the ten systems. The optional timer applies per question. Notes are held in the current page only. Progress and settings persist in this browser.
+
+### תרגול לפי סעיפים
+
+האתר מציג את 78 הסעיפים בסדר המקורי בניסוח דו־לשוני מקוצר. ענו על שאלת החיזוי כדי לפתוח את המחוונים. נתוני המודל להמחשה עשויים להיות שונים מנתוני השאלה. אחרי ניסיון על דף אפשר לקבל רמזים מדורגים או להשוות לפתרון. בדקו יחידות, מקרה גבולי וסימנים וקבעו ניסיון נוסף. ההתקדמות נספרת לפי דיווח עצמי על פתרון עצמאי בגרסה שונה לאחר 24 שעות לפחות. תוכנית הלמידה מקשרת בין 11 מפגשים ו־11 מיומנויות.
 
 ## Scope and numerical conventions
 
 - 1.1–1.2 show prescribed kinematics. 1.3 and 2.2 scan potential energy. 2.1 plots steady harmonic gain with phase readout. A clipped peak can exceed the plotting range.
 - 2.3 propagates the two square-wave half periods and compares the transformed trace with the damping threshold. See the [Floquet stability discussion](https://escholarship.org/content/qt5vf8m4gf/qt5vf8m4gf.pdf#page=35). The plotted modulation coefficient h equals the printed epsilon divided by (1 − ℓ₀/X₀). The map is sampled and narrow regions can be smaller than a pixel.
-- 3.1, 3.3 and 3.4 illustrate linear modes with enlarged displacements. 3.2 assumes a held mass. A freely sliding mass has no interior rest configuration on a hanging rod.
-- There are four parameter choices per quiz template. The timer is a rehearsal aid. The quiz runs locally, and solutions are available in the source code. This is unsuitable for secure grading.
+- 3.1, 3.3 and 3.4 illustrate linear modes with enlarged displacements. The 3.2 animation holds the mass. The derivation treats free sliding and contact separately. A freely sliding mass has no interior rest configuration on a hanging rod.
+- There are four parameter choices per numerical quiz template. The timer is a rehearsal aid. The quiz runs locally, and solutions are available in the source code. This is unsuitable for secure grading.
 
 ## Running locally
 

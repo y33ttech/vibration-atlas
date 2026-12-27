@@ -137,3 +137,76 @@ a{color:var(--blue)}
  .bar{padding-inline:9px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Guided practice */
+.wrap,.prediction,.task-head{flex-wrap:wrap}
+.lead+.hint,.prediction{margin-top:20px}
+.prediction{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;gap:14px;border-radius:12px;background:var(--soft)}
+.prediction strong{font-size:14px;color:var(--blue)}
+.prediction p{margin-top:3px}
+.prediction button{min-width:86px}
+.prediction+.sim,.hint+.sim{margin-top:14px}
+.scene-wrap{width:100%;flex:1;min-height:0;display:flex;align-items:center;direction:ltr}
+.scene-wrap.paired{display:grid;grid-template-columns:34% minmax(0,1fr);gap:3px}
+.scene-wrap .machine{width:100%}
+.scene-wrap.paired .scene{min-height:0}
+.sliders,.checks{border:none;margin:0;padding:0;min-width:0}
+.sliders{display:grid;gap:17px}
+.sliders:disabled{opacity:.66}
+.sliders:disabled input{cursor:default}
+.given,.claim,.variation{border-inline-start:3px solid var(--blue);padding:14px 18px;background:var(--panel);border-radius:5px 12px 12px 5px;margin:14px 0;overflow-wrap:anywhere}
+.given p,.variation p{margin:4px 0;color:var(--copy)}
+.given strong,.key{color:var(--blue)}
+.directions{font-size:14px;margin:12px 0 18px}
+.task{border-top:1px solid var(--line);scroll-margin-top:15px}
+.task:last-child{border-bottom:1px solid var(--line)}
+.task-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;width:100%;border:none;gap:14px;min-height:65px;padding:15px 8px;text-align:start;font-size:16px;font-weight:600;line-height:1.55}
+.task-head[aria-expanded=true]{background:var(--panel)}
+.task-head .key{display:block;min-width:54px;text-align:center;padding:5px;background:var(--soft);font-size:14px;border-radius:8px;direction:ltr;font-variant-numeric:tabular-nums}
+.task-head .plus{font-size:21px;color:var(--dim)}
+.state,.success{color:var(--teal);font-size:14px}
+.work{padding:10px 15px 24px}
+.work h3{margin:12px 0}
+.notes{display:block;color:var(--copy);font-weight:500;font-size:15px}
+.notes textarea{width:100%;resize:vertical;padding:12px;display:block;border-radius:10px;min-height:70px;margin-top:8px;background:var(--page);color:var(--ink);font:inherit;border:1px solid var(--field)}
+.notes textarea:focus-visible{outline:2px solid var(--blue)}
+.work .actions,.task-list .actions{margin-top:14px}
+.work .muted{font-size:14px;margin:10px 0}
+.review-note,.clue,blockquote{margin:12px 0;border-radius:10px;background:var(--tip);color:var(--tip-text);padding:13px 16px;overflow-wrap:anywhere}
+.clue b{margin-inline-end:10px}
+blockquote{white-space:pre-wrap}
+.operation{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;margin:18px 0}
+.operation .num{margin-top:12px}
+.operation .eq{margin:0;padding:13px}
+.operation p{margin:6px 0;font-size:15px;color:var(--copy)}
+.checks,.method-menu{margin:22px 0 10px;padding:18px;border-radius:12px;background:var(--panel)}
+.checks legend{font-weight:650}
+.checks label{display:block;padding-block:4px;cursor:pointer}
+.checks input{accent-color:var(--action);margin-inline-end:8px;width:16px;height:16px;vertical-align:middle}
+.sketch{max-width:650px;margin:20px auto 8px;padding:12px;background:var(--canvas);border-radius:12px;text-align:center}
+.sketch svg{width:100%;display:block;direction:ltr}
+.sketch figcaption{font-size:14px;color:var(--copy)}
+.legend{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:650}
+.plan-link{color:var(--blue);margin-top:25px;font-weight:600}
+dialog table{width:100%;border-collapse:collapse;margin:1em auto}
+dialog th,dialog td{text-align:start;border-bottom:1px solid var(--line);padding:7px}
+dialog table button{font-size:13px;padding:6px;margin-block:2px}
+dialog h3{margin-top:1em}
+@media(max-width:1120px){.scene-wrap.paired{display:flex;flex-direction:column}.scene-wrap.paired .machine{max-height:118px}.scene-wrap.paired .scene{max-height:228px}}
+@media(max-width:720px){
+ .work{padding:9px 0 21px}.task-head{font-size:15px;gap:6px;padding:13px 3px}.task-head .key{font-size:13px;min-width:43px}.operation{display:block}.operation .num{float:inline-start;margin:0 8px 4px 0}.operation .eq{clear:both}.operation .num{display:none}.scene-wrap.paired .machine{max-height:124px}.prediction{gap:10px;padding:12px}.prediction button{flex:1}.prediction .row{width:100%}.given{padding:12px}.legend{gap:9px}.checks{padding:10px}.sketch{padding:5px}.card .operation .eq{font-size:13px}dialog th,dialog td{padding:4px}.method-menu{padding:12px}
+}
+
+.clue{overflow-x:auto}
+.exam{margin:24px 0}
+.exam ol{list-style:none;padding:0}
+.exam li,.exam summary{display:flex;gap:14px;align-items:baseline;padding:16px 2px;border-top:1px solid var(--line)}
+.exam summary{border:0}
+.exam .key{flex:none;font-weight:650;min-width:48px}
+.exam label{display:block;padding:16px 14px;margin-bottom:12px;border-radius:10px;background:var(--soft)}
+.exam input{accent-color:var(--action)}
+@media(max-width:720px){.exam li,.exam summary{gap:6px;font-size:15px}.exam .key{min-width:42px}.work .row.wrap{gap:0}.opbody p{font-size:15px}}
+.exam-setup{display:flex;align-items:center;gap:16px;margin:18px 0}
+.exam-figure{width:34%;max-height:200px;flex-shrink:0;background:var(--canvas);border-radius:12px;direction:ltr}
+.exam-setup .given{flex:1;min-width:0;margin:0}
+@media(max-width:720px){.exam-setup{flex-direction:column}.exam-figure{width:100%;max-height:164px}.exam-setup .given{width:100%}}
