@@ -10,7 +10,7 @@ const ranges=[
 [['Swing pattern','דפוס תנודה','',0,2,1,0,[['Together','יחד'],['Opposite','מנוגדות'],['Release','שחרור']]],['Length','אורך','ℓ',.5,2,.1,1,'m']],
 [['Natural mode','אופן טבעי','',0,1,1,0,[['Mode 1','אופן 1'],['Mode 2','אופן 2']]],['Sensor position','מיקום החיישן','s/L',0,1,1/300,.7,'']]
 ];
-const {sin,cos,sqrt,PI,abs,exp,hypot}=Math, blue='#4454dc',teal='#008775',orange='#dc5934',ink='#1d3050',muted='#8496b2';
+const {sin,cos,sqrt,PI,abs,exp,hypot}=Math, blue='var(--curve)',teal='var(--spring)',orange='var(--force)',ink='var(--diagram)',muted='var(--axis)';
 const fmt=(v,d=2)=>Number.isFinite(v)?String(+v.toFixed(d)):'∞';
 const line=(x,y,X,Y,c=ink,w=2,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
 const path=(p,c=ink,w=2,f='none')=>'<path d="'+p+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round"/>';
@@ -32,7 +32,7 @@ function plot(fn,lo,hi,y0,y1,t,axis,name,extra=[],marks=[]){
  let s='<clipPath id="crop"><rect x="45" y="36" width="413" height="199"/></clipPath>';
  for(let i=0;i<=4;i++){
  let y=y0+(y1-y0)*i/4,x=lo+(hi-lo)*i/4;
- s+=line(46,Y(y),456,Y(y),'#cbd6ea',1)+label(23,Y(y)+5,fmt(y,1),muted,12)+label(X(x),254,fmt(x,1),muted,12)
+ s+=line(46,Y(y),456,Y(y),'var(--grid)',1)+label(23,Y(y)+5,fmt(y,1),muted,12)+label(X(x),254,fmt(x,1),muted,12)
  }
  s+=label(60,23,name,ink,14)+label(463,273,axis,ink,14)+line(X(0),37,X(0),233,muted,1.2)+line(46,Y(0),456,Y(0),muted,1.2);
  for(let [x,col] of marks)s+=line(X(x),37,X(x),233,col,1.5,'5 4');
@@ -41,7 +41,7 @@ function plot(fn,lo,hi,y0,y1,t,axis,name,extra=[],marks=[]){
  s+='<g clip-path="url(#crop)">'+path(p,c,w)+'</g>'
  }
  let y=Math.max(37,Math.min(233,Y(fn(t))));
- return s+line(X(t),233,X(t),y,orange,1.5,'4 3')+dot(X(t),y,8,'white')+dot(X(t),y,5,orange)
+ return s+line(X(t),233,X(t),y,orange,1.5,'4 3')+dot(X(t),y,8,'var(--inverse)')+dot(X(t),y,5,orange)
 }
 function half(p,t=PI){
  let q=sqrt(abs(p)),c=p>=0?cos(t*q):Math.cosh(t*q),s=q<1e-8?t:p>0?sin(t*q)/q:Math.sinh(t*q)/q;
@@ -55,11 +55,11 @@ function stability(d,h,l,t){
  if(mapKey!==l){
  mapKey=l;let p='';
  for(let j=0;j<100;j++)for(let i=0;i<210;i++)if(abs(trace((i+.5)/70,(99.5-j)/50,l))>2*Math.cosh(PI*l))p+='M'+(45+2*i)+' '+(23+j)+'h2';
- mapSVG=path(p,'#f39775',1.1);
+ mapSVG=path(p,'var(--unstable)',1.1);
  }
  let s=mapSVG+line(45,23,45,123)+line(45,123,465,123)+label(25,30,'h')+label(479,128,'δ')+label(15,28,'2',muted,12);
  for(let j=0;j<=3;j++)s+=label(45+j*140,140,j,muted,12)
- s+=dot(45+140*d,123-50*h,5,blue)
+ s+=dot(45+140*d,123-50*h,7,'var(--inverse)')+dot(45+140*d,123-50*h,5,blue)
  let u=1,v=l/2,arr=[1],N=20;
  for(let j=0;j<2*N;j++){
  let p=d+(j%2?-h:h)-l*l/4;
@@ -78,19 +78,19 @@ function model(id,[a,b,c],t,active){
  if(id===0){
  let x=a*f,r=b*f*PI/180,X=290+x*1.45,Y=141,S=sin(r),C=cos(r),D=1.45*c;
  s+=wall(63,30,63,250)+line(290,10,290,272,muted,1.5,'5 5')+line(81,Y,458,Y,muted,1,'5 5');
- s+=line(X-115*S,Y+115*C,X+115*S,Y-115*C,ink,19)+line(X-115*S,Y+115*C,X+115*S,Y-115*C,'#899dff',13)
+ s+=line(X-115*S,Y+115*C,X+115*S,Y-115*C,ink,19)+line(X-115*S,Y+115*C,X+115*S,Y-115*C,'var(--beam)',13)
  for(let j of [1,-1]){
  let u=X+j*D*S,v=Y-j*D*C,col=j===1?blue:teal;
  s+=spring(63,v,u,v,col)+label(148,v-17,j===1?'k₁':'k₂',col,18)+dot(u,v,5,col);
  let ext=x+j*c*S;add(j===1?'Δ₁':'Δ₂',fmt(ext,1)+' cm',col)
  }
- s+=dot(X,Y,8,'white')+dot(X,Y,4,ink)+label(X-22,Y+6,'G')+line(X+33*S,Y-33*C,438,Y-33*C,orange,3)+path('M431 '+(Y-40*C)+'L446 '+(Y-33*C)+'L431 '+(Y-26*C)+'Z',orange,1,orange)+label(420,Y-33*C-12,'F',orange,19);
+ s+=dot(X,Y,8,'var(--inverse)')+dot(X,Y,4,ink)+label(X-22,Y+6,'G')+line(X+33*S,Y-33*C,438,Y-33*C,orange,3)+path('M431 '+(Y-40*C)+'L446 '+(Y-33*C)+'L431 '+(Y-26*C)+'Z',orange,1,orange)+label(420,Y-33*C-12,'F',orange,19);
  s+=line(X,Y,X,21,muted,1.5,'4 4')+label(X+(r>=0?-20:20),24,'θ',blue,18)+label(415,164,'x →',muted,14);
  note=T('Prescribed motion · horizontal springs','תנועה נתונה · קפיצים אופקיים')
  }else if(id===1){
  let r=c*2,A=250-r,B=250+r,u=c*b*f,v=a*f;
- s+=dot(250,76,r+2,ink)+dot(250,76,r,'#c2caff')+dot(250,76,6)+line(250,76,250+r*sin(b*f),76-r*cos(b*f),blue,4);
- s+=line(A,76,A,133-u*2)+spring(A,133-u*2,A,248,blue)+wall(152,248,350,248)+line(B,76,B,103+u*2)+spring(B,103+u*2,B,171+v*2,teal)+line(B,186+v*2,B,248,ink,3)+path('M'+(B-9)+' 231v14h18v-14',ink,2)+line(B-7,236,B+7,236,ink,3)+line(B-19,186+v*2,B+19,186+v*2,ink,30)+label(B,192+v*2,'m','white')+label(A-33,179,'k₁',blue)+label(B+42,145,'k₂',teal)+label(344,78,'θ ↻',blue)+label(372,198,'x ↓')+label(B+20,235,'c');
+ s+=dot(250,76,r+2,ink)+dot(250,76,r,'var(--wheel)')+dot(250,76,6)+line(250,76,250+r*sin(b*f),76-r*cos(b*f),blue,4);
+ s+=line(A,76,A,133-u*2)+spring(A,133-u*2,A,248,blue)+wall(152,248,350,248)+line(B,76,B,103+u*2)+spring(B,103+u*2,B,171+v*2,teal)+line(B,186+v*2,B,248,ink,3)+path('M'+(B-9)+' 231v14h18v-14',ink,2)+line(B-7,236,B+7,236,ink,3)+line(B-19,186+v*2,B+19,186+v*2,ink,30)+label(B,192+v*2,'m','var(--inverse)')+label(A-33,179,'k₁',blue)+label(B+42,145,'k₂',teal)+label(344,78,'θ ↻',blue)+label(372,198,'x ↓')+label(B+20,235,'c');
  add('rθ',fmt(u)+' cm');add('x − rθ',fmt(v-u)+' cm',teal);note=T('Prescribed motion · static reference','תנועה נתונה · ביחס לשיווי משקל סטטי')
  }else if(id===2||id===4){
  let bead=id===2,x=active?(bead?1+6*cos(t):3*cos(t)):b;
@@ -111,17 +111,17 @@ function model(id,[a,b,c],t,active){
  }else if(id===6){
  let w=sqrt(a?1:1+2/b),z=44*cos(w*t*2),y=143+(a?0:2*z/(b+2));
  s+=line(31,143,465,143,muted,1,'6 5');
- for(let i of [-1,1]){let Y=y-z*(a?i:1),X=250+i*177;s+=line(250,y,X,Y,blue,9)+dot(X,Y,16,teal)+label(X,Y+5,'m','white')}
- s+=dot(250,y,32,ink)+label(250,y+6,'M','white',20)+label(250,255,T('Fixed center of mass','מרכז מסה קבוע'),muted,14);
+ for(let i of [-1,1]){let Y=y-z*(a?i:1),X=250+i*177;s+=line(250,y,X,Y,blue,9)+dot(X,Y,16,teal)+label(X,Y+5,'m','var(--inverse)')}
+ s+=dot(250,y,32,ink)+label(250,y+6,'M','var(--inverse)',20)+label(250,255,T('Fixed center of mass','מרכז מסה קבוע'),muted,14);
  add('ω²mℓ²/K',fmt(w*w));add('y / ℓ',fmt((143-y)/177,3),teal);note=T('Small angles · displacement enlarged','זוויות קטנות · ההעתק מוגדל')
  }else if(id===7){
  let w=sqrt(9.81*(b/2+a)/(b/3+a*a)),r=.26*cos(t*w),X=250+193*sin(r),Y=40+193*cos(r);
- s+=wall(170,38,330,38)+line(250,40,250,245,muted,1,'5 5')+line(250,40,X,Y,blue,10)+dot(250,40,8)+dot(250+a*(X-250),40+a*(Y-40),16,teal)+label(250+a*(X-250),45+a*(Y-40),'m','white')+label(144,152,'ℓ = 1 m');
+ s+=wall(170,38,330,38)+line(250,40,250,245,muted,1,'5 5')+line(250,40,X,Y,blue,10)+dot(250,40,8)+dot(250+a*(X-250),40+a*(Y-40),16,teal)+label(250+a*(X-250),45+a*(Y-40),'m','var(--inverse)')+label(144,152,'ℓ = 1 m');
  add('ω',fmt(w)+' rad/s');add('T',fmt(2*PI/w)+' s',teal);note=T('Mass held fixed · linear pendulum','מסה מקובעת · מטוטלת לינארית')
  }else if(id===8){
  let w=sqrt(9.81/b),u=cos(w*t),v=cos(sqrt(2)*w*t),d=27;
  let x=250+d*[-v/2,0,(1-v)/4][a],L=84+35*b;
- s+=wall(48,246,452,246)+line(x-150,224,x+150,224,ink,20)+label(x,230,'2m','white')+line(x-137,50,x+137,50,ink,8)
+ s+=wall(48,246,452,246)+line(x-150,224,x+150,224,ink,20)+label(x,230,'2m','var(--inverse)')+line(x-137,50,x+137,50,ink,8)
  for(let i of [-1,1]){
  let p=x+i*71,D=d*[v,-i*u,(v-i*u)/2][a];
  s+=line(x+137*i,50,x+137*i,223,ink,5)+dot(x+107*i,236,10)+line(p,50,p,50+L,muted,1,'4 4')+line(p,50,p+D,50+sqrt(L*L-D*D),blue,4)+dot(p,50,6)+dot(p+D,50+sqrt(L*L-D*D),13,i<0?blue:teal)

@@ -4,6 +4,8 @@ const save=(k,v)=>{try{localStorage.setItem('atlas-'+k,JSON.stringify(v))}catch{
 let he=read('he',false),idx=read('lesson',0),page='learn',done=read('done',[]),deck=read('deck',{}),card=idx,revealed=false,quiz=null,choice=-1,timed=false;
 const T=(a,b)=>he?b:a,tr=a=>a[+he],hw=i=>i<3?1:i<6?2:3,code=i=>hw(i)+'.'+(i%3+1+(i===9?3:0));
 const glyphs={
+ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+ moon:'M20.5 14.6A9 9 0 0 1 9.4 3.5a9 9 0 1 0 11.1 11.1Z',
  book:'M12 6C9 4 6 4 2 4v15q6-1 10 1 4-2 10-1V4q-6 0-10 2v14',
  cards:'M3 5h14v12H3z M7 21h14V9 M7 9h6 M7 13h3',
  quiz:'M8 5H4v16h16V5h-4 M8 3h8v4H8z M8 14l3 3 5-6',
@@ -18,12 +20,21 @@ const txt=s=>s.replace(/\$([^$]+)\$/g,(_,x)=>math(x));
 const btn=(act,text,css='',props='')=>'<button type="button" data-a="'+act+'" class="'+css+'" '+props+'>'+text+'</button>';
 const group=g=>[T('Modeling motion','מידול תנועה'),T('Forced vibrations','תנודות מאולצות'),T('Coupled systems','מערכות מצומדות')][g-1];
 const title=i=>tr(lessons[i][0]);
+function themePicker(){
+ const label=T('Theme','ערכת נושא');
+ const modes=[['system',T('System','מערכת')],['light',T('Light','בהיר')],['dark',T('Dark','כהה')]];
+ const options=modes.map(([key,name])=>'<option value="'+key+'" '+(key===document.documentElement.dataset.mode?'selected':'')+'>'+name+'</option>').join('');
+ return '<label class="theme-picker" title="'+label+'">'+icon('sun')+icon('moon')+'<select id="theme" aria-label="'+label+'">'+options+'</select></label>'
+}
+window.addEventListener('storage',e=>{
+ if((e.key==='atlas-theme'||e.key===null)&&$('#theme'))$('#theme').value=document.documentElement.dataset.mode
+});
 function options(sel){return lessons.map((_,i)=>'<option value="'+i+'" '+(sel===i?'selected':'')+'>'+code(i)+' · '+title(i)+'</option>').join('')}
 function shell(){
  document.documentElement.lang=he?'he':'en';document.documentElement.dir=he?'rtl':'ltr';
  const labels=[T('Lessons','שיעורים'),T('Recall','שליפה'),T('Practice quiz','בוחן תרגול')];
  document.title=(page==='learn'?title(idx):labels[page==='recall'?1:2])+' · Vibration Atlas';
- $('header').innerHTML='<div class="bar"><div class="brand"><svg width="37" height="37" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#434bd7"/><path d="M5 20h4C13 20 12 7 16 7S19 31 23 31s3-13 7-13h3" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"/><circle cx="30" cy="18" r="3" fill="#71f2d3"/></svg>Vibration Atlas</div><nav>'+['learn','recall','quiz'].map((p,i)=>btn(p,icon(['book','cards','quiz'][i])+labels[i],page===p?'on':'',page===p?'aria-current="page"':'')).join('')+'</nav><div class="tools">'+btn('about',icon('info')+'<span>'+T('Study guide','מדריך למידה')+'</span>','','aria-label="'+T('Study guide','מדריך למידה')+'"')+btn('lang',T('עברית','English'))+'</div></div>';
+ $('header').innerHTML='<div class="bar"><div class="brand"><svg width="37" height="37" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#434bd7"/><path d="M5 20h4C13 20 12 7 16 7S19 31 23 31s3-13 7-13h3" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"/><circle cx="30" cy="18" r="3" fill="#71f2d3"/></svg>Vibration Atlas</div><nav>'+['learn','recall','quiz'].map((p,i)=>btn(p,icon(['book','cards','quiz'][i])+labels[i],page===p?'on':'',page===p?'aria-current="page"':'')).join('')+'</nav><div class="tools">'+btn('about',icon('info')+'<span>'+T('Study guide','מדריך למידה')+'</span>','','aria-label="'+T('Study guide','מדריך למידה')+'"')+themePicker()+btn('lang',T('עברית','English'))+'</div></div>';
  $('aside').innerHTML='<h2 class="row between">'+T('Lessons reviewed','שיעורים שנלמדו')+'<bdi>'+done.length+' / 10</bdi></h2><div class="progress"><div style="width:'+10*done.length+'%"></div></div>'+[1,2,3].map(g=>'<div class="group"><h2>'+T('HW ','תרגיל ')+g+' · '+group(g)+'</h2>'+lessons.map((_,i)=>hw(i)===g?btn('go'+i,'<span class="index">'+code(i)+'</span>'+title(i)+(done.includes(i)?'<span class="check">'+icon('check')+'</span>':''),idx===i&&page==='learn'?'on':''):'').join('')+'</div>').join('');
 }
 let params=[],time=0,playing=false,scanning=false,last=0,frame=0;
@@ -108,6 +119,7 @@ const sources=[
 ];
 document.addEventListener('input',e=>{
  let u=e.target;
+ if(u.id==='theme')return atlasTheme(u.value);
  if(u.type==='range'){params[+u.id[1]]=+u.value;if(idx<=4){playing=scanning=false;time=0;$('[data-a=play]').innerHTML=playLabel()}draw()}
  if(u.id==='choice')choice=+u.value;
  if(u.id==='timed')timed=u.checked;
