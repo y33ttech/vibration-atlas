@@ -118,7 +118,7 @@ function model(id,[a,b,c],t,active){
  add('ω²mℓ²/K',fmt(w*w));add('y / ℓ',fmt((143-y)/177,3),teal);note=T('Small angles · displacement enlarged','זוויות קטנות · ההעתק מוגדל')
  }else if(id===7){
  let w=sqrt(9.81*(b/2+a)/(b/3+a*a)),r=.26*cos(t*w),X=250+193*sin(r),Y=40+193*cos(r);
- s+=wall(170,38,330,38)+line(250,40,250,245,muted,1,'5 5')+line(250,40,X,Y,blue,10)+dot(250,40,8)+dot(250+a*(X-250),40+a*(Y-40),16,teal)+label(250+a*(X-250),45+a*(Y-40),'m','var(--inverse)')+label(144,152,'ℓ = 1 m');
+ s+=wall(170,38,330,38)+line(250,40,250,245,muted,1,'5 5')+line(250,40,X+18*sin(r),Y+18*cos(r),blue,10)+line(X+18*sin(r)-22*cos(r),Y+18*cos(r)+22*sin(r),X+18*sin(r)+22*cos(r),Y+18*cos(r)-22*sin(r),ink,6)+dot(250,40,8)+dot(250+a*(X-250),40+a*(Y-40),16,teal)+label(250+a*(X-250),45+a*(Y-40),'m','var(--inverse)')+label(144,152,'ℓ = 1 m');
  add('ω',fmt(w)+' rad/s');add('T',fmt(2*PI/w)+' s',teal);note=T('Mass held fixed · linear pendulum','מסה מקובעת · מטוטלת לינארית')
  }else if(id===8){
  let w=sqrt(9.81/b),u=cos(w*t),v=cos(sqrt(2)*w*t),d=27;

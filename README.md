@@ -45,11 +45,13 @@ The numbered prompts preserve the homework order, with concise bilingual wording
 
 Open a numbered part and try it on paper. After an attempt you can request three hints or reveal the worked lines. Check units, a limiting case and signs before scheduling the next attempt. The progress total counts a self-reported unaided solution to a changed case at least 24 hours later. Reading a solution does not count as mastery. Earlier page-review flags are left intact in browser storage and excluded from this count.
 
+The Reference page has an ordered set of questions for choosing a method, the steps and common trap for 15 kinds of question, a bilingual list of terms, the notation with units, letters that change meaning between problems, and a formula table. It can be searched in either language, and most entries link to tasks.
+
 The study plan links the 11 sessions and 11 skills. The quiz can draw a complete problem, a numerical variant, a single written task, a changed case, or one task from each of the ten systems. The optional timer applies per question. Notes are held in the current page only. Progress and settings persist in this browser.
 
 ### תרגול לפי סעיפים
 
-האתר מציג את 78 הסעיפים בסדר המקורי בניסוח דו־לשוני מקוצר. ענו על שאלת החיזוי כדי לפתוח את המחוונים. נתוני המודל להמחשה עשויים להיות שונים מנתוני השאלה. אחרי ניסיון על דף אפשר לקבל רמזים מדורגים או להשוות לפתרון. בדקו יחידות, מקרה גבולי וסימנים וקבעו ניסיון נוסף. ההתקדמות נספרת לפי דיווח עצמי על פתרון עצמאי בגרסה שונה לאחר 24 שעות לפחות. תוכנית הלמידה מקשרת בין 11 מפגשים ו־11 מיומנויות.
+האתר מציג את 78 הסעיפים בסדר המקורי בניסוח דו־לשוני מקוצר. ענו על שאלת החיזוי כדי לפתוח את המחוונים. נתוני המודל להמחשה עשויים להיות שונים מנתוני השאלה. אחרי ניסיון על דף אפשר לקבל רמזים מדורגים או להשוות לפתרון. בדקו יחידות, מקרה גבולי וסימנים וקבעו ניסיון נוסף. ההתקדמות נספרת לפי דיווח עצמי על פתרון עצמאי בגרסה שונה לאחר 24 שעות לפחות. תוכנית הלמידה מקשרת בין 11 מפגשים ו־11 מיומנויות. בדף העזר יש מפה לבחירת שלבי פתרון, טבלת מונחים ומושגים, סימונים ויחידות, אותיות שמשמעותן משתנה בין שאלות וטבלת נוסחאות.
 
 ## Scope and numerical conventions
 

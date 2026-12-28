@@ -32,8 +32,8 @@ function svgBox(s,caption,view='0 0 500 260'){
  return '<figure class="sketch"><svg viewBox="'+view+'" dir="ltr" role="img" aria-label="'+caption+'">'+s+'</svg><figcaption>'+caption+'</figcaption></figure>'
 }
 function fbd(){
- let s=line(238,21,268,236,ink,9)+dot(253,129,7,orange)+label(275,130,'G');
- for(let [x,y,end,n,c] of [[243,53,82,'−k₁u₁',blue],[263,201,82,'−k₂u₂',teal],[248,91,422,'F',orange]]){
+ let s=line(268,21,238,236,ink,9)+dot(253,129,7,orange)+label(275,130,'G');
+ for(let [x,y,end,n,c] of [[263,53,82,'−k₁u₁',blue],[243,201,82,'−k₂u₂',teal],[258,91,422,'F',orange]]){
   let d=end>x?1:-1;s+=line(x,y,end,y,c,3)+path('M'+(end-10*d)+' '+(y-6)+'L'+end+' '+y+'L'+(end-10*d)+' '+(y+6),c,3)+label((end+x)/2,y-12,n,c)
  }
  s+=line(45,129,450,129,muted,1,'5 5')+label(186,121,'x →',muted,14)+label(302,48,'θ ↻');

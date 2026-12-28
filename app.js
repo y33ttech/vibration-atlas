@@ -6,6 +6,7 @@ const T=(a,b)=>he?b:a,tr=a=>a[+he],hw=i=>i<3?1:i<6?2:3,code=i=>hw(i)+'.'+(i%3+1+
 const glyphs={
  sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
  moon:'M20.5 14.6A9 9 0 0 1 9.4 3.5a9 9 0 1 0 11.1 11.1Z',
+ table:'M3 5h18v14H3z M3 10h18 M9 5v14',
  book:'M12 6C9 4 6 4 2 4v15q6-1 10 1 4-2 10-1V4q-6 0-10 2v14',
  cards:'M3 5h14v12H3z M7 21h14V9 M7 9h6 M7 13h3',
  quiz:'M8 5H4v16h16V5h-4 M8 3h8v4H8z M8 14l3 3 5-6',
@@ -32,9 +33,9 @@ window.addEventListener('storage',e=>{
 function options(sel){return lessons.map((_,i)=>'<option value="'+i+'" '+(sel===i?'selected':'')+'>'+code(i)+' · '+title(i)+'</option>').join('')}
 function shell(){
  document.documentElement.lang=he?'he':'en';document.documentElement.dir=he?'rtl':'ltr';
- const labels=[T('Lessons','שיעורים'),T('Recall','שליפה'),T('Practice quiz','בוחן תרגול')];
- document.title=(page==='learn'?title(idx):labels[page==='recall'?1:2])+' · Vibration Atlas';
- $('header').innerHTML='<div class="bar"><div class="brand"><svg width="37" height="37" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#434bd7"/><path d="M5 20h4C13 20 12 7 16 7S19 31 23 31s3-13 7-13h3" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"/><circle cx="30" cy="18" r="3" fill="#71f2d3"/></svg>Vibration Atlas</div><nav>'+['learn','recall','quiz'].map((p,i)=>btn(p,icon(['book','cards','quiz'][i])+labels[i],page===p?'on':'',page===p?'aria-current="page"':'')).join('')+'</nav><div class="tools">'+btn('about',icon('info')+'<span>'+T('Study guide','מדריך למידה')+'</span>','','aria-label="'+T('Study guide','מדריך למידה')+'"')+themePicker()+btn('lang',T('עברית','English'))+'</div></div>';
+ const labels=[T('Lessons','שיעורים'),T('Recall','שליפה'),T('Practice quiz','בוחן תרגול'),T('Reference','דף עזר')],pages=['learn','recall','quiz','reference'];
+ document.title=(page==='learn'?title(idx):labels[pages.indexOf(page)])+' · Vibration Atlas';
+ $('header').innerHTML='<div class="bar"><div class="brand"><svg width="37" height="37" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#434bd7"/><path d="M5 20h4C13 20 12 7 16 7S19 31 23 31s3-13 7-13h3" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"/><circle cx="30" cy="18" r="3" fill="#71f2d3"/></svg>Vibration Atlas</div><nav>'+pages.map((p,i)=>btn(p,icon(['book','cards','quiz','table'][i])+labels[i],page===p?'on':'',page===p?'aria-current="page"':'')).join('')+'</nav><div class="tools">'+btn('about',icon('info')+'<span>'+T('Study guide','מדריך למידה')+'</span>','','aria-label="'+T('Study guide','מדריך למידה')+'"')+themePicker()+btn('lang',T('עברית','English'))+'</div></div>';
  $('aside').innerHTML='<h2 class="row between">'+T('Solved unaided','נפתרו עצמאית')+'<bdi>'+solvedCount()+' / 78</bdi></h2><div class="progress"><div style="width:'+100*solvedCount()/78+'%"></div></div>'+[1,2,3].map(g=>'<div class="group"><h2>'+T('HW ','תרגיל ')+g+' · '+group(g)+'</h2>'+lessons.map((_,i)=>hw(i)===g?btn('go'+i,'<span class="index">'+code(i)+'</span>'+title(i)+(lessonDone(i)?'<span class="check">'+icon('check')+'</span>':''),idx===i&&page==='learn'?'on':''):'').join('')+'</div>').join('')+btn('plan',icon('cards')+T('Study plan & skills','תוכנית ומיומנויות'),'plan-link');
 }
 let params=[],time=0,playing=false,scanning=false,last=0,frame=0;
@@ -100,8 +101,9 @@ function updateClock(){
 setInterval(updateClock,500);
 function render(top=false){
  cancelAnimationFrame(frame);shell();
- $('main').innerHTML=page==='learn'?lesson():page==='recall'?recall():quizView();
+ $('main').innerHTML=page==='learn'?lesson():page==='recall'?recall():page==='reference'?referenceView():quizView();
  if(page==='learn'){draw();if(playing){last=performance.now();frame=requestAnimationFrame(tick)}}
+ if(page==='reference')filterReference();
  if(page==='quiz'){if(mixed)mixClock();else updateClock()}
  if(top)window.scrollTo(0,0)
 }
@@ -151,6 +153,7 @@ document.addEventListener('click',e=>{
  case 'skip':card=(card+1)%10;revealed=false;break;
  case 'topic':mixed=null;choice=idx;quiz=null;page='quiz';break;
  case 'quiz':page='quiz';break;
+ case 'reference':page='reference';break;
  case 'start':quiz={i:choice<0?Math.floor(Math.random()*10):choice,n:2+Math.floor(Math.random()*4),answer:'',end:timed?Date.now()+900000:0};break;
  case 'quit':quiz=null;break;
  case 'study':{let i=quiz.i;quiz=null;return go(i)}

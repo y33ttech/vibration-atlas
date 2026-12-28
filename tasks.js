@@ -350,8 +350,8 @@ At horizontal release from rest, find the initial radial acceleration.|בשחר�
 I(r)=J+mr^2,\quad\dot I\dot\theta=2mr\dot r\dot\theta|Sliding changes inertia and the gravity lever arm. The velocity product transfers angular motion as inertia changes.|ההחלקה משנה התמד וזרוע כבידה. מכפלת המהירויות מופיעה בעקבות שינוי ההתמד.
 In zero gravity the mass moves outward. What happens to angular speed?|ללא כבידה המסה נעה החוצה. מה קורה למהירות הזוויתית?|It decreases in magnitude because $I\dot\theta$ is constant.|גודלה קטן כי $I\dot\theta$ קבוע.
 
-4|What happens at $r=\ell$? State the boundary assumption.|מה קורה כאשר $r=\ell$? ציינו את ההנחה לגבי הקצה.
-r=\ell,\quad\dot r=\ddot r=0|An open end allows departure. These constraints apply only after capture or during sustained contact at a stop.|קצה פתוח מאפשר עזיבה. האילוצים תקפים רק לאחר לכידה או במגע רציף עם מעצור.
+4|What happens at $r=\ell$, where the figure shows a stop?|מה קורה כאשר $r=\ell$, במקום שבו מופיע באיור מעצור?
+r=\ell,\quad\dot r=\ddot r=0|The stop at the end of the rod blocks further sliding. These constraints hold during sustained contact. Without a stop the mass would leave the rod.|המעצור שבקצה המוט חוסם את המשך ההחלקה. האילוצים תקפים במגע רציף. ללא מעצור המסה הייתה עוזבת את המוט.
 N=m(\ell\dot\theta^2+g\cos\theta)|Balance the outward radial acceleration terms by an inward reaction. A unilateral stop requires $N\ge0$.|אזנו את האיברים הרדיאליים בכוח תגובה פנימה. מעצור חד־צדדי דורש $N\ge0$.
 (J+m\ell^2)\ddot\theta+g(M\ell/2+m\ell)\sin\theta=0|During contact only the angle moves. A collision with nonzero approach speed requires an impact law.|במגע רק הזווית נעה. לפגיעה במהירות גישה שאינה אפס נדרש חוק התנגשות.
 Can a unilateral stop retain a stationary mass when inverted?|האם מעצור חד־צדדי יכול להחזיק מסה נייחת במצב הפוך?|No. $N=-mg$ would require pulling.|לא. $N=-mg$ היה דורש משיכה.
@@ -359,7 +359,7 @@ Can a unilateral stop retain a stationary mass when inverted?|האם מעצור 
 6|Can the free equations be linearized? Under which conditions?|האם ניתן לבצע לינאריזציה של משוואות התנועה? באילו תנאים?
 \dot r=\dot\theta=\ddot r=\ddot\theta=0|Test a static state in both free equations before expanding.|בדקו מצב סטטי בשתי המשוואות החופשיות לפני הפיתוח.
 \cos\theta_e=0,\qquad(M\ell/2+mr_e)\sin\theta_e=0|For positive masses and nonnegative radius the requirements conflict. No interior rest point exists.|למסות חיוביות ורדיוס אי־שלילי הדרישות סותרות. אין נקודת מנוחה פנימית.
-\theta_b=0,\quad \ddot r_b=g|Linearize about a sliding trajectory before impact, or about the constrained equilibrium after contact.|בצעו לינאריזציה סביב מסלול החלקה לפני פגיעה או סביב שיווי משקל מאולץ לאחר מגע.
+r_e=\ell,\ \theta_e=0,\ N=mg;\qquad\theta_b=0,\ \ddot r_b=g|Yes at the stop. With the mass resting there, $r=\ell,\theta=0$ is a constrained equilibrium. Before contact, linearize about the sliding trajectory instead.|כן, במעצור. כשהמסה נחה עליו, $r=\ell,\theta=0$ הוא שיווי משקל מאולץ. לפני המגע בצעו לינאריזציה סביב מסלול ההחלקה.
 With zero gravity can a stationary interior configuration exist?|האם ללא כבידה ייתכן מצב מנוחה פנימי?|Yes. At zero rates both free equations then balance.|כן. במהירויות אפס שתי המשוואות מתאזנות אז.
 
 7|Linearize and solve for small swings, distinguishing sliding from sustained contact.|בצעו לינאריזציה ופתרו את משוואות התנועה. הבחינו בין החלקה לבין מגע רציף.
@@ -368,7 +368,7 @@ r=r_b+\rho,\quad\ddot\rho=0,\quad \rho=\rho_0+\dot\rho_0t|Expand cosine at zero.
 I_b=J+mr_b^2,\quad B_b=g(M\ell/2+mr_b)|Evaluate changing coefficients along the reference motion.|חשבו את המקדמים המשתנים לאורך מסלול הייחוס.
 (I_b\dot\theta)'=-B_b\theta,\quad p=I_b\dot\theta|Retain changing inertia. The prime now denotes physical time.|שמרו את שינוי ההתמד. כאן גרש מציין זמן פיזיקלי.
 \theta(t)=\theta_0+\int_0^t\frac{p_0-\int_0^s B_b(u)\theta(u)\,du}{I_b(s)}\,ds|Integrate twice. Starting with the constant initial angle, repeatedly insert the last function on the right to obtain the convergent integral solution before contact.|בצעו אינטגרציה פעמיים. התחילו בזווית ההתחלה הקבועה והציבו שוב ושוב את הפונקציה הקודמת בימין לקבלת פתרון אינטגרלי מתכנס לפני המגע.
-\omega_c^2=\frac{g(M\ell/2+m\ell)}{J+m\ell^2}|With a retaining stop and sustained contact the inertia is constant.|עם מעצור ומגע רציף ההתמד קבוע.
+\omega_c^2=\frac{g(M\ell/2+m\ell)}{J+m\ell^2}|Once the mass rests on the stop in the figure, contact is sustained and the inertia is constant.|כשהמסה נחה על המעצור שבאיור המגע רציף וההתמד קבוע.
 \theta=\theta_c\cos(\omega_cs)+\dot\theta_c\sin(\omega_cs)/\omega_c|Here $s=t-t_c$ and the initial data are just after capture. A fixed-frequency sine does not generally solve the sliding case.|כאן $s=t-t_c$ והנתונים הם מיד אחרי הלכידה. סינוס בתדר קבוע אינו פותר בדרך כלל את מקרה ההחלקה.
 Start vertically at $r_0=\ell/2$ from rest. When is first contact?|התחילו אנכית ב־$r_0=\ell/2$ ממנוחה. מתי המגע הראשון?|$t_c=\sqrt{\ell/g}$ seconds, from the sliding solution.|$t_c=\sqrt{\ell/g}$ שניות, מפתרון ההחלקה.`));
 tasks.push(parseTasks(String.raw`5|Count freedoms, write exact energies and derive the nonlinear equations for the cart and both pendulums.|קבעו את מספר דרגות החופש. רשמו אנרגיות מדויקות וגזרו את משוואות התנועה הלא לינאריות בשיטת לגרנז׳.
@@ -442,9 +442,9 @@ Where is $w=y$ regardless of rotation?|היכן מתקיים $w=y$ לכל סיב
 4|Write both energies, derive $\mathbf M\ddot q+\mathbf K q=Q$ with $Q_y,Q_\theta$ from the force at P, and identify the coupling.|רשמו אנרגיות וגזרו את משוואות התנועה כולל הכוחות המוכללים בנקודה P. מהו סוג הצימוד?
 2T=m\dot y^2+J_G\dot\theta^2,\quad J_G=mL^2/12|Choose the center so inertia has no cross term.|בחרו במרכז כדי שלא יהיה איבר התמד מעורב.
 2V=k(y-L\theta/2)^2+4ky^2|The first spring mixes translation and rotation. Coupling is elastic.|הקפיץ הראשון מערב הזזה וסיבוב. זהו צימוד אלסטי.
-\delta W=F(\delta y+d_P\delta\theta),\quad d_P=s_P-L/2|Use local displacement for the work of the point force.|השתמשו בהעתק המקומי לעבודת הכוח הנקודתי.
-\begin{bmatrix}m&0\\0&J_G\end{bmatrix}\ddot q+k\begin{bmatrix}5&-L/2\\-L/2&L^2/4\end{bmatrix}q=\binom F{Fd_P}|Differentiate energies with $q=(y,\theta)^T$. The second row is a moment balance.|גזרו את האנרגיות עם $q=(y,\theta)^T$. השורה השנייה היא מאזן מומנטים.
-Apply the force at A. Find its moment.|הפעילו כוח בנקודה A. מצאו מומנט.|$-FL/2$ because upward motion at A corresponds to negative rotation.|$-FL/2$ כי עלייה בנקודה A מתאימה לסיבוב שלילי.
+\delta W=-F(\delta y+d_P\delta\theta),\quad d_P=s_P-L/2|The figure draws $F$ downward while $y$ is positive upward, so its work on an upward displacement is negative.|באיור $F$ פועל כלפי מטה ואילו $y$ חיובי כלפי מעלה, ולכן עבודתו בהעתק מעלה שלילית.
+\begin{bmatrix}m&0\\0&J_G\end{bmatrix}\ddot q+k\begin{bmatrix}5&-L/2\\-L/2&L^2/4\end{bmatrix}q=\binom{-F}{-Fd_P}|Differentiate energies with $q=(y,\theta)^T$. The second row is a moment balance.|גזרו את האנרגיות עם $q=(y,\theta)^T$. השורה השנייה היא מאזן מומנטים.
+Apply the force at A. Find its moment.|הפעילו כוח בנקודה A. מצאו מומנט.|$+FL/2$ because pushing A down raises B, which is positive rotation.|$+FL/2$ כי דחיפת A מטה מרימה את B, כלומר סיבוב חיובי.
 
 9|Find frequencies, mode shapes and nodes. Sketch both shapes and check each frequency by rotation about its node.|מצאו תדירויות, צורות אופנים וצמתים. שרטטו ובדקו כל תדירות בסיבוב סביב הצומת.
 z=L\theta,\quad b=m\omega^2/k,\quad (5-b)(3-b)-3=0|Scale the second coordinate to length. Set the dynamic stiffness determinant to zero and multiply by 12.|העבירו את הקואורדינטה השנייה ליחידות אורך. אפסו את הדטרמיננטה והכפילו ב־12.
@@ -475,15 +475,15 @@ w_B=\Delta\cos\omega_1t|Mode two is excited but has a node at B.|האופן הש
 Reverse the test, lifting only A. Does B move?|הפכו את הניסוי והרימו רק את A. האם B נע?|No. This initial straight line is pure mode two.|לא. הצורה הישרה ההתחלתית היא האופן השני בלבד.
 
 10|Derive $H_{SP}$, show reciprocity, and place the motor to keep B still for any working frequency. Find the amplitude at A.|גזרו את פונקציית התגובה $H_{SP}=W_S/F_0$, הראו הדדיות ומקמו מנוע כך שקצה B לא ירעד בכל תדר עבודה. מצאו את משרעת A.
-(\omega_j^2-\omega_f^2)\hat q_j=\phi_j(P)F_0|Project the harmonic force on each unit-mass mode.|הקרינו את הכוח ההרמוני על כל אופן מנורמל.
-H_{SP}=\sum_{j=1}^2\frac{\phi_j(S)\phi_j(P)}{\omega_j^2-\omega_f^2}=H_{PS}|Reconstruct the output. Exchanging input and output preserves each product.|שחזרו את המוצא. החלפת הכניסה והיציאה משמרת כל מכפלה.
+(\omega_j^2-\omega_f^2)\hat q_j=-\phi_j(P)F_0|Project the downward harmonic force on each unit-mass mode. Shapes are positive upward.|הקרינו את הכוח ההרמוני, הפועל מטה, על כל אופן מנורמל. הצורות חיוביות כלפי מעלה.
+H_{SP}=-\sum_{j=1}^2\frac{\phi_j(S)\phi_j(P)}{\omega_j^2-\omega_f^2}=H_{PS}|Reconstruct the output. Exchanging input and output preserves each product.|שחזרו את המוצא. החלפת הכניסה והיציאה משמרת כל מכפלה.
 \phi_2(B)=0,\quad\phi_1(P)=0\Rightarrow s_P=L/3|B already misses mode two. Prevent excitation of mode one at its node.|קצה B אינו רואה את האופן השני. מנעו עירור האופן הראשון בצומת שלו.
-W_A=\frac{2F_0}{6k-m\omega_f^2}|Use $\phi_2(A)\phi_2(P)=2/m$. Take absolute value for amplitude. At the second resonance A has no bounded steady amplitude, while B remains a node from rest.|השתמשו במכפלה $2/m$. למשרעת קחו ערך מוחלט. בתהודה השנייה אין משרעת מתמידה חסומה בקצה A וקצה B נשאר צומת בשחרור ממנוחה.
-Set the motor frequency to zero. Find $W_A$.|אפסו את תדר המנוע. מצאו $W_A$.|$F_0/(3k)$, a length.|$F_0/(3k)$ ביחידות אורך.
+W_A=-\frac{2F_0}{6k-m\omega_f^2}|Use $\phi_2(A)\phi_2(P)=2/m$. The minus sign means A moves with the downward force below the second resonance. Take absolute value for amplitude. At the second resonance A has no bounded steady amplitude, while B remains a node from rest.|השתמשו במכפלה $2/m$. סימן המינוס מציין ש־A נע עם הכוח כלפי מטה מתחת לתהודה השנייה. למשרעת קחו ערך מוחלט. בתהודה השנייה אין משרעת מתמידה חסומה בקצה A וקצה B נשאר צומת בשחרור ממנוחה.
+Set the motor frequency to zero. Find $W_A$.|אפסו את תדר המנוע. מצאו $W_A$.|$-F_0/(3k)$, a length. A sinks under the downward force.|$-F_0/(3k)$ ביחידות אורך. הקצה A שוקע תחת הכוח.
 
 8|Find and sketch $\lvert H_{AA}\rvert$ on a logarithmic scale. Find the antiresonance, verify by pinning A and compare with $H_{BB}$.|מצאו ושרטטו את גודל התגובה הצמודה בקצה A בסקאלה לוגריתמית. מצאו אנטי־תהודה, בדקו בציר בקצה A והשוו לקצה B.
-b=m\omega_f^2/k,\quad kH_{AA}=\frac1{2-b}+\frac3{6-b}|Square the two mass-normalized values at A. Both residues are positive.|העלו בריבוע את שתי הצורות המנורמלות בנקודה A. שתי השאריות חיוביות.
-kH_{AA}=\frac{4(3-b)}{(2-b)(6-b)}|Combine fractions. The poles at 2 and 6 straddle a cancellation at 3.|חברו שברים. בין הקטבים בשתיים ובשש יש ביטול בשלוש.
+b=m\omega_f^2/k,\quad kH_{AA}=-\left(\frac1{2-b}+\frac3{6-b}\right)|Square the two mass-normalized values at A. The common minus sign comes from the downward force. Both residues share one sign, so the terms cancel between the poles.|העלו בריבוע את שתי הצורות המנורמלות בנקודה A. המינוס המשותף נובע מהכוח כלפי מטה. לשתי השאריות אותו סימן ולכן האיברים מתבטלים בין הקטבים.
+kH_{AA}=-\frac{4(3-b)}{(2-b)(6-b)}|Combine fractions. The poles at 2 and 6 straddle a cancellation at 3.|חברו שברים. בין הקטבים בשתיים ובשש יש ביטול בשלוש.
 \omega_{\rm ar}^2=\frac{4k(L/2)^2}{mL^2/3}=\frac{3k}{m}|With A pinned its own spring cannot stretch. Only the central spring supplies torque.|כשנקודה A מקובעת הקפיץ שלה אינו מתארך. רק הקפיץ המרכזי תורם מומנט.
-kH_{BB}=\frac4{2-b}|The second shape is zero at B. There is one pole and no finite antiresonance.|הצורה השנייה מתאפסת בקצה B. יש קוטב יחיד ואין אנטי־תהודה סופית.
-Compare static compliances at A and B.|השוו את הגמישויות הסטטיות בקצות A ו־B.|$H_{AA}(0)=1/k$ and $H_{BB}(0)=2/k$.|$H_{AA}(0)=1/k$ ו־$H_{BB}(0)=2/k$.`));
+kH_{BB}=-\frac4{2-b}|The second shape is zero at B. There is one pole and no finite antiresonance.|הצורה השנייה מתאפסת בקצה B. יש קוטב יחיד ואין אנטי־תהודה סופית.
+Compare static compliances at A and B.|השוו את הגמישויות הסטטיות בקצות A ו־B.|$\lvert H_{AA}(0)\rvert=1/k$ and $\lvert H_{BB}(0)\rvert=2/k$. Both ends move down with the force.|$\lvert H_{AA}(0)\rvert=1/k$ ו־$\lvert H_{BB}(0)\rvert=2/k$. שני הקצוות נעים מטה עם הכוח.`));

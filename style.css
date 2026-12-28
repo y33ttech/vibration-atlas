@@ -210,3 +210,47 @@ dialog h3{margin-top:1em}
 .exam-figure{width:34%;max-height:200px;flex-shrink:0;background:var(--canvas);border-radius:12px;direction:ltr}
 .exam-setup .given{flex:1;min-width:0;margin:0}
 @media(max-width:720px){.exam-setup{flex-direction:column}.exam-figure{width:100%;max-height:164px}.exam-setup .given{width:100%}}
+
+/* Reference page */
+.ref{margin-top:38px;scroll-margin-top:15px}
+.ref[hidden],.ref [hidden],.forks[hidden]{display:none}
+.ref h2:focus{outline:none}
+.ref .muted{font-size:14px;margin-top:4px}
+.ref-search{display:block;font-weight:600;font-size:15px;margin-top:22px}
+.ref-search input{display:block;width:min(420px,100%);padding:10px;margin-top:6px;border:1px solid var(--field);border-radius:8px;background:var(--page)}
+.ref table{width:100%;border-collapse:collapse;margin-top:12px}
+.ref th,.ref td{text-align:start;vertical-align:top;padding:11px 10px;border-bottom:1px solid var(--line)}
+.ref th{font-size:13px;color:var(--dim)}
+.ref td{font-size:15px;color:var(--copy)}
+.ref td:first-child{color:var(--ink);min-width:88px}
+.ref td small{display:block}
+.ref .unit{overflow-wrap:normal}
+.ref .key{font-weight:650}
+.links{display:flex;flex-wrap:wrap;gap:5px}
+.links button{font-size:13px;padding:4px 8px}
+.ref td:last-child .links{min-width:58px}
+.formula{direction:ltr;overflow:auto hidden;padding-block:6px}
+.forks{padding:16px 20px;margin:14px 0;background:var(--panel);border-radius:12px}
+.forks ol{margin:10px 0 0;padding:0;list-style:none;counter-reset:fork}
+.forks li{counter-increment:fork;display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1.1fr);gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-weight:600}
+.forks li:before{content:counter(fork);color:var(--blue)}
+.ref details{scroll-margin-top:15px;border-top:1px solid var(--line)}
+.goal{padding:0 0 22px;padding-inline-start:41px;color:var(--copy)}
+.goal ol{margin:0;padding-inline-start:22px}
+.goal li{padding-block:4px}
+@media(max-width:720px){
+ .goal{padding-inline-start:0}
+ .forks{padding:12px}
+ .forks li{grid-template-columns:18px minmax(0,1fr)}
+ .forks .links{grid-column:2}
+ .ref th,.ref td{padding:9px 5px}
+ .ref td{font-size:14px;overflow-wrap:anywhere}
+ .ref td:first-child{min-width:70px}
+ #formulas thead{display:none}
+ #formulas td{display:block;border:0;padding-block:3px}
+ #formulas tr{display:block;border-bottom:1px solid var(--line);padding-block:8px}
+}
+nav button{white-space:nowrap}
+@media(max-width:1250px){nav{gap:10px}.tools button:first-child span{display:none}}
+@media(max-width:945px){nav button .icon{display:none}}
+@media(max-width:350px){nav button{padding-inline:3px;font-size:13px}}

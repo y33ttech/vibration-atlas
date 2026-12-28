@@ -169,6 +169,7 @@ function courseClick(act){
   return openTask(id,a==='due')
  }
  if(a==='method')return methodView(+id);
+ if(a==='ref')return refJump(id);
  if(id)return handleTask(a,id);
  if(a==='plan')return planView();
  if(a.startsWith('predict')||a==='repredict'){
